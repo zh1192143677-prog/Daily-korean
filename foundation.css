@@ -1,0 +1,23 @@
+.module-grid{grid-template-columns:repeat(3,1fr)}
+.module-card.blue{--accent:#6d91b5}
+.module-card.violet{--accent:#8d76b3}
+.foundation-layout{display:grid;grid-template-columns:280px minmax(0,1fr);gap:20px}
+.foundation-map,.foundation-card{background:var(--cream);border:1px solid var(--line);border-radius:15px}
+.foundation-map{padding:24px}.foundation-map h3{font:22px Georgia,serif}
+.foundation-step{padding:13px 10px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+.foundation-step.active{background:#e7eee9;color:var(--ink);border-radius:8px;font-weight:700}
+.foundation-card{padding:38px}.foundation-card>h2{font:36px Georgia,serif;margin:18px 0}
+.foundation-explain{background:#f1ebe0;border-radius:12px;padding:20px;line-height:1.75}
+.foundation-examples{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+.foundation-example{background:#e5eee7;padding:16px;border-radius:10px;text-align:center}
+.foundation-example b{display:block;font-size:25px;margin-bottom:6px}.foundation-example span{font-size:11px;color:var(--muted)}
+.mini-quiz{margin-top:26px;border-top:1px solid var(--line);padding-top:22px}.mini-quiz h3{font:21px Georgia,serif}
+.mini-quiz button{border:1px solid var(--line);background:#fff;padding:11px 15px;border-radius:8px;margin:4px;cursor:pointer}
+.mini-quiz button:hover{background:#e7eee9}
+.bubble small.translation-note{display:block;margin-top:7px;padding-top:7px;border-top:1px solid #ffffff55;font-size:11px;color:inherit}
+.reply-chip{cursor:pointer;margin:3px;border:0;background:#e1ece7;color:var(--ink);border-radius:13px;padding:9px 14px;text-align:left;font-family:inherit}
+.reply-chip b{display:block;font-size:13px}.reply-chip small{display:block;margin-top:4px;color:#61746d;font-size:10px}
+.header-tools{display:flex;align-items:center;gap:10px}.voice-control{display:flex;align-items:center;gap:6px;background:#fff8ed;border:1px solid var(--line);padding:6px 8px;border-radius:10px}.voice-control label{font-size:10px;font-weight:700;white-space:nowrap}.voice-control select,.voice-control button{border:1px solid var(--line);background:#fffdf8;color:var(--ink);border-radius:6px;padding:6px;font:11px inherit;max-width:190px}.voice-control button{cursor:pointer;font-weight:700}
+.vowel-layout{display:grid;grid-template-columns:330px minmax(0,1fr);gap:20px}.vowel-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;background:var(--cream);border:1px solid var(--line);border-radius:15px;padding:16px;align-content:start}.vowel-tile{border:1px solid var(--line);background:#fffaf2;border-radius:9px;padding:11px 4px;cursor:pointer;font-size:20px;color:var(--ink)}.vowel-tile.active{background:#dcd2eb;border-color:#8d76b3}.vowel-tile.done:after{content:'✓';display:block;font-size:9px;color:#5d856f}.vowel-study{text-align:center}.vowel-flashcard{width:min(100%,620px);height:430px;border:0;background:transparent;perspective:1200px;position:relative;cursor:pointer;color:var(--ink)}.vowel-face{position:absolute;inset:0;backface-visibility:hidden;transition:transform .55s;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px}.vowel-front{background:#e4d9f0}.vowel-back{background:#e5eee7;transform:rotateY(180deg)}.vowel-flashcard.flipped .vowel-front{transform:rotateY(180deg)}.vowel-flashcard.flipped .vowel-back{transform:rotateY(360deg)}.vowel-face>span{font-size:10px;letter-spacing:1.5px;font-weight:800}.vowel-face>strong{font:96px Georgia,serif;margin:16px}.vowel-back>strong{font-size:70px}.vowel-back h3{font:25px Georgia,serif;margin:0}.vowel-back p{font-size:16px}.vowel-back div{background:#fff8;padding:12px 16px;border-radius:9px;font-size:12px;line-height:1.6}.vowel-study .record-zone,.vowel-study .pager{max-width:620px;margin-left:auto;margin-right:auto}.vowel-study .pager{display:flex;justify-content:space-between}
+@media(max-width:1150px){.module-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:900px){.module-grid,.foundation-layout,.foundation-examples,.vowel-layout{grid-template-columns:1fr}.foundation-map{display:none}.vowel-grid{grid-template-columns:repeat(7,1fr)}.vowel-tile{font-size:15px;padding:8px 2px}.header-tools{align-items:flex-end;flex-direction:column}.voice-control label,.level{display:none}.voice-control{max-width:220px}.voice-control select{max-width:105px;padding:5px}.voice-control button{padding:5px}}

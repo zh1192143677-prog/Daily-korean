@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f4efe6" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Haru Korean" />
+  <title>Haru Korean · 零基础每日韩语</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="stylesheet" href="app.css" />
+  <link rel="stylesheet" href="foundation.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-dot"></span><div><b>Haru Korean</b><small>하루하루，从零开口</small></div></div>
+      <nav>
+        <button class="nav active" data-view="home"><span>⌂</span>今日计划</button>
+        <button class="nav" data-view="chat"><span>☕</span>韩语伙伴</button>
+        <button class="nav" data-view="pronunciation"><span>◉</span>韩文与发音</button>
+        <button class="nav" data-view="vowels"><span>ㅏ</span>韩语元音</button>
+        <button class="nav" data-view="foundation"><span>한</span>韩语基础课</button>
+        <button class="nav" data-view="cards"><span>◇</span>记忆卡</button>
+      </nav>
+      <div class="streak-box"><small>连续学习</small><strong><span id="streak">1</span> 天</strong><div class="week" id="week"></div></div>
+      <button class="quiet" id="resetDay">重置今日进度</button>
+    </aside>
+
+    <main>
+      <header><div><p class="eyebrow" id="dateLine"></p><h1 id="pageTitle">안녕하세요, learner.</h1></div><div class="header-tools"><div class="level">🇰🇷 韩语 · 零基础入门</div><div class="voice-control"><label for="koreanVoice">自然人声</label><select id="koreanVoice" title="选择韩语音色"><option>正在加载韩语音色…</option></select><select id="voiceRate" title="选择朗读速度"><option value="0.82">慢速</option><option value="0.92" selected>自然</option><option value="1">稍快</option></select><button id="testVoice" title="试听音色">试听</button></div></div></header>
+
+      <section class="view active" id="home">
+        <div class="hero">
+          <div><span class="pill">오늘의 주제 · 今日主题</span><h2 id="themeTitle"></h2><p id="themeDesc"></p><button class="primary go" data-go="chat">开始今日 20 分钟 <span>→</span></button></div>
+          <div class="hero-art"><span>안녕!<br/>반가워요</span><i>☕</i></div>
+        </div>
+        <div class="section-head"><div><p class="eyebrow">YOUR ROUTINE</p><h2>今天的五步练习</h2></div><span id="doneCount">0 / 5 完成</span></div>
+        <div class="module-grid">
+          <article class="module-card coral"><div class="module-icon">☕</div><small>01 · 20 MIN</small><h3>脚手架对话</h3><p>看中文和罗马音提示，用最短韩语完成真实交流。</p><div class="progress"><i id="chatProgress"></i></div><button class="link go" data-go="chat">进入对话 →</button></article>
+          <article class="module-card green"><div class="module-icon">◉</div><small>02 · 50 SENTENCES</small><h3>韩文与发音</h3><p>先认音节块，再听示范、录下自己并获得建议。</p><div class="progress"><i id="pronProgress"></i></div><button class="link go" data-go="pronunciation">开始跟读 →</button></article>
+          <article class="module-card violet"><div class="module-icon">ㅏ</div><small>03 · 21 VOWELS</small><h3>韩语元音卡</h3><p>学习全部基础与复合元音，听发音、看嘴形并翻卡记忆。</p><div class="progress"><i id="vowelProgress"></i></div><button class="link go" data-go="vowels">学习元音 →</button></article>
+          <article class="module-card blue"><div class="module-icon">한</div><small>04 · 10 MIN</small><h3>韩语基础课</h3><p>从字母和音节开始，学习韩国小学生难度的基础知识。</p><div class="progress"><i id="foundationProgress"></i></div><button class="link go" data-go="foundation">开始学习 →</button></article>
+          <article class="module-card yellow"><div class="module-icon">◇</div><small>05 · SPACED RECALL</small><h3>今日记忆卡</h3><p>50 个零基础生活词，用间隔重复真正记牢。</p><div class="progress"><i id="cardProgress"></i></div><button class="link go" data-go="cards">开始复习 →</button></article>
+        </div>
+      </section>
+
+      <section class="view" id="chat">
+        <div class="workspace-head"><div><p class="eyebrow">MODULE 01 · 초보 대화</p><h2>和 지민 在咖啡馆练韩语</h2><p>不会也没关系：可照着提示输入。지민 会一次只教一个新点。</p></div><div class="timer"><small>今日对话</small><strong id="timer">20:00</strong></div></div>
+        <div class="chat-layout">
+          <div class="chat-panel">
+            <div class="chat-top"><div class="avatar">지</div><div><b>지민 Jimin</b><small><i></i> 你的首尔学习伙伴</small></div><button class="icon-btn" id="speakLast" title="朗读上一句">🔊</button></div>
+            <div class="messages" id="messages"></div>
+            <div id="replyChips" class="tags" style="padding:0 18px 10px"></div><div class="chat-input"><button class="mic" id="chatMic" title="语音输入">🎙</button><textarea id="chatText" rows="1" placeholder="输入韩语，或点上方提示回答…"></textarea><button class="send" id="sendChat">↑</button></div>
+            <div class="chat-actions"><button class="secondary" id="finishChat">结束并查看纠错</button><small>提示：Ctrl + Enter 发送</small></div>
+          </div>
+          <aside class="lesson-panel"><span class="pill">오늘의 도구 · 今日工具箱</span><h3 id="lessonTopic"></h3><div id="toolkit"></div><div class="coach-note"><b>☕ 지민提示</b><p>先模仿整句，不必急着拆解每个语法。能被听懂，就是今天的胜利。</p></div></aside>
+        </div>
+        <div class="feedback hidden" id="feedback"><div class="section-head"><div><p class="eyebrow">AFTER-CHAT REVIEW</p><h2>你的表达复盘</h2></div><button class="quiet" id="closeFeedback">收起</button></div><div id="feedbackBody"></div></div>
+      </section>
+
+      <section class="view" id="pronunciation">
+        <div class="workspace-head"><div><p class="eyebrow">MODULE 02 · 한글 & 발음</p><h2>从看懂音节块开始</h2><p>每天 50 句。韩文、罗马音、中文并列，逐步撤掉辅助。</p></div><div class="counter"><strong id="sentenceNo">01</strong><small>/ 50</small></div></div>
+        <div class="practice-layout">
+          <aside class="sentence-list" id="sentenceList"></aside>
+          <div class="pron-card">
+            <div class="tags"><span id="focusTag">RHYTHM</span><span id="difficultyTag">日常</span></div>
+            <h2 id="sentenceText"></h2><p class="translation" id="sentenceZh"></p>
+            <div class="sound-map" id="soundMap"></div>
+            <div class="coach-tip"><b>韩国人自然发音提示</b><p id="pronTip"></p></div>
+            <div class="record-zone"><button class="listen" id="listenSentence">▶ 听韩语示范</button><button class="record" id="recordSentence"><i></i> 开始朗读</button></div>
+            <div class="result hidden" id="pronResult"></div>
+            <div class="pager"><button class="secondary" id="prevSentence">← 上一句</button><button class="primary" id="nextSentence">下一句 →</button></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="vowels">
+        <div class="workspace-head"><div><p class="eyebrow">MODULE 03 · 모음</p><h2>21 个韩语元音</h2><p>点击字母切换记忆卡；先听标准音节，再观察嘴形和发音位置。</p></div><div class="counter"><strong id="vowelNo">01</strong><small>/ 21</small></div></div>
+        <div class="vowel-layout">
+          <aside class="vowel-grid" id="vowelGrid"></aside>
+          <div class="vowel-study">
+            <button class="vowel-flashcard" id="vowelCard">
+              <div class="vowel-face vowel-front"><span id="vowelGroup"></span><strong id="vowelLetter"></strong><p>点击翻面查看发音</p></div>
+              <div class="vowel-face vowel-back"><span>发音与记忆</span><strong id="vowelSyllable"></strong><h3 id="vowelRoman"></h3><p id="vowelChinese"></p><div id="vowelMouth"></div><small>点击翻回</small></div>
+            </button>
+            <div class="record-zone"><button class="listen" id="listenVowel">▶ 听标准发音</button><button class="record" id="markVowel"><i></i> 标记为已掌握</button></div>
+            <div class="pager"><button class="secondary" id="prevVowel">← 上一个</button><button class="primary" id="nextVowel">下一个 →</button></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="foundation">
+        <div class="workspace-head"><div><p class="eyebrow">MODULE 04 · 기초 한국어</p><h2>韩语基础知识小课堂</h2><p>按韩国小学低年级能理解的方式：短说明、多例子、马上练习。</p></div><div class="counter"><strong id="foundationDay">01</strong><small>课</small></div></div>
+        <div class="foundation-layout">
+          <aside class="foundation-map"><span class="pill">LEARNING PATH</span><h3>从零开始的路线</h3><div id="foundationSteps"></div></aside>
+          <article class="foundation-card">
+            <div class="tags"><span id="foundationLevel">零基础</span><span id="foundationType">한글</span></div>
+            <p class="eyebrow" id="foundationUnit"></p><h2 id="foundationTitle"></h2>
+            <div class="foundation-explain" id="foundationExplain"></div>
+            <div class="foundation-examples" id="foundationExamples"></div>
+            <div class="mini-quiz"><p class="eyebrow">马上试一题</p><h3 id="quizQuestion"></h3><div id="quizOptions"></div><div id="quizResult" class="result hidden"></div></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" id="cards">
+        <div class="workspace-head"><div><p class="eyebrow">MODULE 05 · 단어 카드</p><h2>从第一个生活词开始</h2><p>韩文正面、读音和中文背面；你的选择会安排下次出现时间。</p></div><div class="counter"><strong id="cardNo">01</strong><small>/ 50</small></div></div>
+        <div class="cards-layout">
+          <div class="deck-area">
+            <button class="flashcard" id="flashcard"><div class="card-face front"><span>오늘의 한국어</span><h2 id="cardWord"></h2><p id="cardHint"></p><small>点击查看读音与意思 ↻</small></div><div class="card-face back"><span>발음 · 뜻 · 例句</span><h3 id="cardMeaning"></h3><p id="cardExample"></p><p class="example-zh" id="cardExampleZh"></p><small>点击翻回 ↻</small></div></button>
+            <div class="rating hidden" id="rating"><p>你记得怎么样？</p><div><button data-rate="again">忘了<small>1 分钟后</small></button><button data-rate="hard">有点难<small>明天</small></button><button data-rate="good">记得<small>3 天后</small></button><button data-rate="easy">太简单<small>7 天后</small></button></div></div>
+          </div>
+          <aside class="session-stats"><span class="pill">TODAY'S DECK</span><h3>复习进度</h3><div class="ring" id="cardRing"><div><strong>0</strong><small>已复习</small></div></div><ul><li><i class="dot new"></i>待学习 <b id="cardsLeft">50</b></li><li><i class="dot good"></i>已掌握 <b id="cardsGood">0</b></li><li><i class="dot hard"></i>需加强 <b id="cardsHard">0</b></li></ul><div class="coach-note"><b>记忆秘诀</b><p>先在脑中造一个自己的句子，再翻面。主动回忆比重复阅读更有效。</p></div></aside>
+        </div>
+      </section>
+    </main>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>

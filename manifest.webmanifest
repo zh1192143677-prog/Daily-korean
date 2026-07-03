@@ -1,0 +1,14 @@
+{
+  "name": "Haru Korean · 零基础每日韩语",
+  "short_name": "Haru Korean",
+  "description": "零基础韩语对话、发音、元音、基础课与记忆卡",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f0e7",
+  "theme_color": "#163c34",
+  "icons": [
+    {"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}
+  ]
+}
